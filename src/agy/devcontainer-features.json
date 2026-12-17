@@ -1,0 +1,26 @@
+{
+  "id": "agy",
+  "version": "1.0.0",
+  "name": "Antigravity (Persistent State + Extension)",
+  "description": "Mounts shared Docker volumes for ~/.gemini and ~/.config/antigravity across devcontainers and installs the Antigravity VS Code extension.",
+  "mounts": [
+    {
+      "source": "agy-gemini",
+      "target": "/var/local/agy/gemini",
+      "type": "volume"
+    },
+    {
+      "source": "agy-config",
+      "target": "/var/local/agy/config",
+      "type": "volume"
+    }
+  ],
+  "onCreateCommand": "/usr/local/share/agy-feature-init.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.google-antigravity"
+      ]
+    }
+  }
+}
